@@ -249,40 +249,7 @@ try {
 
 ---
 
-### R05 — String-Based Route References
-
-**Category:** Architecture
-**Principle:** Open/Closed, Loose Coupling
-
-#### Purpose
-
-Routes must always be referenced by their named string identifier via `route()` or `redirect()->route()`. Controller classes must never be imported into other controllers for the purpose of referencing them as route targets. This keeps the routing layer decoupled from the controller layer and makes route refactoring a single-file change with no cascading import updates.
-
-#### ✅ Correct
-
-```php
-// In a controller
-return redirect()->route('products.show', ['id' => $product->id]);
-
-// In Blade
-<a href="{{ route('products.show', $product->id) }}">View Product</a>
-```
-
-#### ❌ Incorrect
-
-```php
-use App\Http\Controllers\ProductController;
-
-// Importing a controller just to reference it as a route target — wrong
-return redirect()->action([ProductController::class, 'show'], ['id' => $product->id]);
-
-// Hardcoded URL — breaks on any route change
-return redirect('/products/' . $product->id);
-```
-
----
-
-### R06 — Route Definition Standard
+### R05 — Route Definition Standard
 
 **Category:** Architecture
 
@@ -320,7 +287,7 @@ Route::get('/products', function () {
 
 ---
 
-### R07 — Mandatory Server-Side Validation
+### R06 — Mandatory Server-Side Validation
 
 **Category:** Architecture / Security
 
@@ -369,7 +336,7 @@ public function store(Request $request): RedirectResponse
 
 ---
 
-### R08 — Blade View Inheritance & Layouts
+### R07 — Blade View Inheritance & Layouts
 
 **Category:** Architecture / DRY
 
@@ -432,7 +399,7 @@ All Blade views must use template inheritance. A master layout must be defined i
 
 ---
 
-### R09 — Mandatory Migrations & Migration Structure
+### R08 — Mandatory Migrations & Migration Structure
 
 **Category:** Database
 
@@ -490,7 +457,7 @@ public function down(): void
 
 ---
 
-### R10 — Eloquent `$fillable` on Every Model
+### R09 — Eloquent `$fillable` on Every Model
 
 **Category:** Database / Security
 **Principle:** Explicit over implicit
@@ -530,7 +497,7 @@ class Product extends Model
 
 ---
 
-### R11 — Eager Loading When Relationships Are Known
+### R10 — Eager Loading When Relationships Are Known
 
 **Category:** Database / Performance
 
@@ -567,7 +534,7 @@ foreach ($orders as $order) {
 
 ---
 
-### R12 — Getters & Setters for Model Attributes
+### R11 — Getters & Setters for Model Attributes
 
 **Category:** Database / Encapsulation
 **Principle:** OCP, SRP
@@ -620,7 +587,7 @@ $product->save();
 
 ---
 
-### R13 — Store Only Client ID in Session
+### R12 — Store Only Client ID in Session
 
 **Category:** Security
 
@@ -657,7 +624,7 @@ session([
 
 ---
 
-### R14 — Security Baseline (CSRF & XSS)
+### R13 — Security Baseline (CSRF & XSS)
 
 **Category:** Security
 
@@ -702,7 +669,7 @@ Two security mechanisms are non-negotiable for every form and every output in th
 
 ---
 
-### R15 — Folder Structure
+### R14 — Folder Structure
 
 **Category:** Project Standard
 
@@ -737,7 +704,7 @@ public/                   # Compiled assets only — no raw source files
 
 ---
 
-### R16 — Documentation: `setup.txt` & Code Comments
+### R15 — Documentation: `setup.txt` & Code Comments
 
 **Category:** Project Standard
 
@@ -750,10 +717,9 @@ Code comments explain *why*, not *what* — the code itself explains what it doe
 #### `setup.txt` must include
 
 1. PHP version and required extensions.
-2. Node.js version (for Vite/asset compilation).
-3. Step-by-step commands from `git clone` to `php artisan serve`.
-4. Every `.env` variable that must be set manually, with safe example values. Never commit real credentials.
-5. Any seeder commands needed to have usable local data.
+2. Step-by-step commands from `git clone` to `php artisan serve`.
+3. Every `.env` variable that must be set manually, with safe example values. Never commit real credentials.
+4. Any seeder commands needed to have usable local data.
 
 #### ✅ Correct `setup.txt`
 
@@ -772,11 +738,9 @@ Steps
 2. cp .env.example .env
 3. Set in .env: DB_DATABASE, DB_USERNAME, DB_PASSWORD
 4. composer install
-5. npm install && npm run build
-6. php artisan key:generate
-7. php artisan migrate
-8. php artisan db:seed
-9. php artisan serve
+5. php artisan migrate
+6. php artisan db:seed
+7. php artisan serve
 ```
 
 #### ✅ Correct comment usage
