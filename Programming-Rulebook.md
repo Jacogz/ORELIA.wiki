@@ -52,7 +52,7 @@ This architecture is appropriate for the current project scope. Should complexit
 
 ---
 
-### R01 — Controller Structure & `$viewData` Pattern
+### R01 — Controller Structure & `$view_data` Pattern
 
 **Category:** Architecture
 **Principle:** SRP
