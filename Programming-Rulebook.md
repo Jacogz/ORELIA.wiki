@@ -249,7 +249,7 @@ try {
 
 ---
 
-### R05 — Route Definition Standard
+### R05 — Route Definition Standard (Import-Based)
 
 **Category:** Architecture
 
